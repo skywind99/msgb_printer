@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부서별 프린터 설치 · 미사강변고</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{
+  --bg:#f6f9fa;--card:#fff;--ink:#16232c;--mute:#5f6e78;--line:#e2e9ed;
+  --acc:#0b7a99;--acc-d:#08627b;--acc-soft:#e3f2f6;
+  --f4:#efeafb;--f4b:#7b61c9;--f3:#fdf6dc;--f3b:#b8921a;--f2:#e2f6ef;--f2b:#2a9a76;--f1:#e5f1fb;--f1b:#2f7fc1;
+  --r:18px;--sh:0 6px 24px rgba(22,35,44,.06);
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Malgun Gothic",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px 56px}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* 헤더 */
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:34px 34px 30px;background:linear-gradient(120deg,#eef8fb 0%,#e1f1f6 100%);border:1px solid #d7eaf0}
+.hero::after{content:"";position:absolute;right:-120px;top:-160px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(11,122,153,.14)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--acc);margin:0 0 12px}
+.hero h1{font-size:clamp(28px,4.4vw,40px);line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
+.hero p{margin:0;color:var(--mute)}
+.hero svg{position:absolute;right:34px;top:50%;transform:translateY(-50%);width:150px;height:auto}
+@media(max-width:700px){.hero svg{display:none}.hero{padding:26px 22px}}
+
+/* 검색 */
+.search{margin:18px 0 34px;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 18px;box-shadow:var(--sh)}
+.search svg{flex:none;color:#7d8b94}
+.search input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:18px;padding:17px 0;color:var(--ink)}
+.msg{color:var(--mute);font-size:15px;margin:-22px 0 22px 6px;min-height:1px}
+
+h2{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mute);font-size:14px;margin:0 0 16px}
+
+/* 층 */
+.floors{display:grid;gap:12px}
+.floor{display:grid;grid-template-columns:86px 1fr;gap:18px;align-items:center;border-radius:var(--r);padding:16px 18px;background:var(--fc);border:1px solid rgba(0,0,0,.03)}
+.badge{width:70px;height:70px;border-radius:16px;background:#fff;display:grid;place-items:center;font-weight:800;font-size:24px;color:var(--fb);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.wings{display:grid;gap:12px}
+.wing{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.wing-name{font-size:13px;font-weight:700;color:var(--fb);background:#fff;border-radius:8px;padding:3px 9px;margin-right:4px}
+.chip{min-height:42px;padding:8px 16px;border-radius:999px;border:1px solid rgba(0,0,0,.06);background:#fff;color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:transform .12s,box-shadow .12s,background .12s}
+.chip:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.chip.dim{opacity:.32}
+.chip.on.dim{opacity:1}
+.chip.none{color:#9aa6ad}
+@media(max-width:600px){.floor{grid-template-columns:1fr;gap:10px}.badge{width:auto;height:auto;padding:6px 12px;justify-self:start;font-size:18px}}
+
+/* 선택 카드 */
+.pick{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--sh);scroll-margin-top:16px}
+.pick-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.tag{font-size:13px;font-weight:800;padding:4px 10px;border-radius:8px;background:var(--fc);color:var(--fb)}
+.pick h3{margin:0;font-size:24px;letter-spacing:-.01em}
+.plist{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.plist li{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:#f7fafb;border:1px solid var(--line)}
+.plist .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--acc-soft);display:grid;place-items:center;color:var(--acc)}
+.plist .nm{font-weight:700;flex:1}
+.plist .ip{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;min-height:58px;border-radius:14px;background:var(--acc);color:#fff;font-size:18px;font-weight:700;text-decoration:none;transition:background .12s}
+.go:hover{background:var(--acc-d)}
+.empty{color:var(--mute);margin:0;padding:14px 16px;border-radius:14px;background:#f7fafb;border:1px dashed var(--line)}
+.hint{color:var(--mute);font-size:14px;margin:10px 0 0;text-align:center}
+
+/* 설치 방법 */
+.steps{margin-top:34px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.num{width:32px;height:32px;border-radius:50%;background:var(--acc-soft);color:var(--acc);font-weight:800;display:grid;place-items:center;margin-bottom:10px}
+.step b{display:block;margin-bottom:4px}
+.step span{color:var(--mute);font-size:14px}
+@media(max-width:800px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.grid4{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="eyebrow">MISAGANGBYEON HIGH SCHOOL · STAFF UTILITY</p>
+  <h1>부서별 프린터 설치</h1>
+  <p>우리 부서를 누르고 설치 프로그램을 받아 실행하세요 · Windows 11 64비트</p>
+  <svg viewBox="0 0 160 130" aria-hidden="true">
+    <rect x="38" y="8" width="84" height="40" rx="6" fill="#fff" stroke="#0b7a99" stroke-width="3"/>
+    <rect x="14" y="40" width="132" height="58" rx="14" fill="#0b7a99"/>
+    <rect x="14" y="40" width="132" height="14" rx="7" fill="#1695b8"/>
+    <circle cx="124" cy="66" r="5" fill="#9fe3f2"/>
+    <rect x="40" y="78" width="80" height="46" rx="4" fill="#fff" stroke="#0b7a99" stroke-width="3"/>
+    <rect x="52" y="92" width="56" height="4" rx="2" fill="#bfe1ea"/>
+    <rect x="52" y="102" width="40" height="4" rx="2" fill="#bfe1ea"/>
+  </svg>
+</header>
+
+<label class="search">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  <input id="q" type="text" placeholder="부서명 검색 (예: 3학년부)" autocomplete="off" aria-label="부서명 검색">
+</label>
+<p class="msg" id="msg"></p>
+
+<section>
+  <h2>층별 부서</h2>
+  <p class="sub">부서를 선택하면 설치 정보를 확인할 수 있어요</p>
+  <div class="floors" id="floors"></div>
+</section>
+
+<section class="pick" id="pick" hidden>
+  <div class="pick-head"><span class="tag" id="ptag"></span><h3 id="ptitle"></h3></div>
+  <div id="pbody"></div>
+</section>
+
+<section class="steps">
+  <h2>설치 방법</h2>
+  <p class="sub">처음 한 번만 하면 됩니다</p>
+  <div class="grid4">
+    <div class="step"><div class="num">1</div><b>exe 실행</b><span>받은 프린터설치_부서명.exe를 더블클릭</span></div>
+    <div class="step"><div class="num">2</div><b>PC 보호 창</b><span>‘추가 정보’ → ‘실행’ 클릭</span></div>
+    <div class="step"><div class="num">3</div><b>관리자 확인</b><span>“변경을 허용하시겠어요?”에서 ‘예’</span></div>
+    <div class="step"><div class="num">4</div><b>기본 프린터 · IP 확인</b><span>기본 프린터를 고르고, 화면의 PC IP를 복합기 스캔 주소에 등록</span></div>
+  </div>
+</section>
+</div>
+
+<script>
+{
+const DATA = {"floors": [{"floor": "4F", "wings": [{"name": "", "depts": ["1학년부", "교육과정부"]}]}, {"floor": "3F", "wings": [{"name": "", "depts": ["2학년부", "문화건강부", "융복합인문사회부", "융복합수리과학부"]}]}, {"floor": "2F", "wings": [{"name": "", "depts": ["3학년부", "도서관", "디지털정보부", "급식실"]}]}, {"floor": "1F", "wings": [{"name": "본관", "depts": ["교장실", "교감실", "행정실", "교무기획부", "미래교육연구부", "민원실"]}, {"name": "후관", "depts": ["생활인권안전부", "진로상담부", "위클래스", "통합반", "보건실"]}]}], "depts": {"1학년부": {"floor": "4F", "wing": "", "printers": [{"name": "1학년교무실 캐논 C3725", "ip": "10.41.162.38"}, {"name": "1학년교무실 미놀타 C251i", "ip": "10.41.162.39"}]}, "교육과정부": {"floor": "4F", "wing": "", "printers": [{"name": "교육과정부 캐논 C3525", "ip": "10.41.162.40"}]}, "2학년부": {"floor": "3F", "wing": "", "printers": [{"name": "2학년교무실 캐논 C3725", "ip": "10.41.162.23"}, {"name": "2학년교무실 미놀타 C251i", "ip": "10.41.162.24"}]}, "문화건강부": {"floor": "3F", "wing": "", "printers": [{"name": "3층후관 캐논 C3525", "ip": "10.41.162.35"}]}, "융복합인문사회부": {"floor": "3F", "wing": "", "printers": [{"name": "3층후관 캐논 C3525", "ip": "10.41.162.35"}]}, "융복합수리과학부": {"floor": "3F", "wing": "", "printers": [{"name": "3층후관 캐논 C3525", "ip": "10.41.162.35"}]}, "3학년부": {"floor": "2F", "wing": "", "printers": [{"name": "3학년교무실 캐논 C3725", "ip": "10.41.162.22"}, {"name": "3학년교무실 미놀타 C251i", "ip": "10.41.162.25"}]}, "도서관": {"floor": "2F", "wing": "", "printers": [{"name": "도서관 후지 CM315z", "ip": "10.41.162.34"}]}, "디지털정보부": {"floor": "2F", "wing": "", "printers": [{"name": "디지털정보부 캐논 C3725", "ip": "10.41.162.43"}]}, "급식실": {"floor": "2F", "wing": "", "printers": [{"name": "급식실 후지 CM305df", "ip": "10.41.162.30"}]}, "교장실": {"floor": "1F", "wing": "본관", "printers": [{"name": "교장실 브라더 MFC-L3760CDW", "ip": "10.41.162.44"}]}, "교감실": {"floor": "1F", "wing": "본관", "printers": [{"name": "교감실 삼성 CLP-680", "ip": "10.41.162.53"}]}, "행정실": {"floor": "1F", "wing": "본관", "printers": []}, "교무기획부": {"floor": "1F", "wing": "본관", "printers": [{"name": "본교무실 미놀타 C251i", "ip": "10.41.162.21"}]}, "미래교육연구부": {"floor": "1F", "wing": "본관", "printers": [{"name": "본교무실 미놀타 C251i", "ip": "10.41.162.21"}]}, "민원실": {"floor": "1F", "wing": "본관", "printers": [{"name": "민원실 후지 C2265", "ip": "10.41.162.51"}]}, "생활인권안전부": {"floor": "1F", "wing": "후관", "printers": [{"name": "생활인권안전부 캐논 C3725", "ip": "10.41.162.48"}, {"name": "생활인권안전부 브라더 HL-L2365DW(서브)", "ip": "10.41.162.41"}]}, "진로상담부": {"floor": "1F", "wing": "후관", "printers": [{"name": "진로상담부 후지 C2265", "ip": "10.41.162.31"}]}, "위클래스": {"floor": "1F", "wing": "후관", "printers": [{"name": "위클래스 후지 CM315z", "ip": "10.41.162.32"}]}, "통합반": {"floor": "1F", "wing": "후관", "printers": [{"name": "통합반 후지 CM315z", "ip": "10.41.162.49"}]}, "보건실": {"floor": "1F", "wing": "후관", "printers": [{"name": "보건실 삼성 SL-C1860FW", "ip": "10.41.162.29"}]}}};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s).replace(/\s+/g, '').toLowerCase();
+const COLORS = {'4F':['--f4','--f4b'],'3F':['--f3','--f3b'],'2F':['--f2','--f2b'],'1F':['--f1','--f1b']};
+const ALL = DATA.floors.flatMap(f => f.wings.flatMap(w => w.depts));
+let cur = null;
+
+const prIcon = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>';
+const dlIcon = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>';
+
+function renderFloors() {
+  const q = norm($('q').value);
+  $('floors').innerHTML = DATA.floors.map(f => {
+    const [c, b] = COLORS[f.floor] || COLORS['1F'];
+    return `<div class="floor" style="--fc:var(${c});--fb:var(${b})"><div class="badge">${esc(f.floor)}</div><div class="wings">` +
+      f.wings.map(w => `<div class="wing">${w.name ? `<span class="wing-name">${esc(w.name)}</span>` : ''}` +
+        w.depts.map(d => {
+          const info = DATA.depts[d];
+          const cls = ['chip', d === cur ? 'on' : '', q && !norm(d).includes(q) ? 'dim' : '', info.printers.length ? '' : 'none'].join(' ');
+          return `<button type="button" class="${cls}" data-d="${esc(d)}">${esc(d)}</button>`;
+        }).join('') + '</div>').join('') + '</div></div>';
+  }).join('');
+}
+
+function show(d, scroll) {
+  cur = d;
+  const info = DATA.depts[d];
+  const [c, b] = COLORS[info.floor] || COLORS['1F'];
+  $('pick').style.setProperty('--fc', `var(${c})`);
+  $('pick').style.setProperty('--fb', `var(${b})`);
+  $('ptag').textContent = info.floor + (info.wing ? ' · ' + info.wing : '');
+  $('ptitle').textContent = d;
+  if (info.printers.length) {
+    const file = `프린터설치_${d}.exe`;
+    $('pbody').innerHTML = '<ul class="plist">' + info.printers.map(p =>
+      `<li><span class="ic">${prIcon}</span><span class="nm">${esc(p.name)}</span><span class="ip">${esc(p.ip)}</span></li>`).join('') + '</ul>' +
+      `<a class="go" href="exe/${encodeURIComponent(file)}" download="${esc(file)}">${dlIcon}설치 프로그램 받기 (.exe)</a>` +
+      `<p class="hint">프린터 ${info.printers.length}대와 스캔 프로그램(Simple Scanner Utility)이 함께 설치됩니다</p>`;
+  } else {
+    $('pbody').innerHTML = '<p class="empty">아직 등록된 프린터가 없습니다. 담당 선생님께 문의해 주세요.</p>';
+  }
+  $('pick').hidden = false;
+  renderFloors();
+  if (scroll) $('pick').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function search() {
+  const q = norm($('q').value);
+  const hits = q ? ALL.filter(d => norm(d).includes(q)) : [];
+  const exact = ALL.find(d => norm(d) === q);
+  if (exact) show(exact, false);
+  else if (hits.length === 1) show(hits[0], false);
+  else renderFloors();
+  $('msg').textContent = q && !hits.length ? '일치하는 부서가 없습니다.' : '';
+}
+
+$('q').addEventListener('input', search);
+$('q').addEventListener('keydown', e => { if (e.key === 'Enter' && cur) $('pick').scrollIntoView({ behavior: 'smooth' }); });
+$('floors').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) show(b.dataset.d, true); });
+renderFloors();
+}
+</script>
+</body>
+</html>
